@@ -4,5 +4,6 @@ dist/
 Compare.html
 Paper-Flow.html
 preview.jpg
+prototype-*.html
 *.log
 .DS_Store

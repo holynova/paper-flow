@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">纸间 · Paper Flow — 3D Interactive Bookshelf &amp; Page-Curl Reader</title>
+  <desc id="desc">Minimalist dark charcoal showcase featuring a perspective fan of paperback book spines and an open warm-cream page spread with terracotta accents.</desc>
+  <defs>
+    <radialGradient id="studioGlow" cx="68%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#35312b"/>
+      <stop offset="62%" stop-color="#191816"/>
+      <stop offset="100%" stop-color="#111110"/>
+    </radialGradient>
+    <linearGradient id="spineWarm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d9cbb7"/>
+      <stop offset="50%" stop-color="#eee4d3"/>
+      <stop offset="100%" stop-color="#b8aa95"/>
+    </linearGradient>
+    <linearGradient id="pageCream" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ede4d2"/>
+      <stop offset="14%" stop-color="#faf5e9"/>
+      <stop offset="86%" stop-color="#faf5e9"/>
+      <stop offset="100%" stop-color="#e4dac6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="340" rx="24" fill="url(#studioGlow)"/>
+  <rect x="1" y="1" width="1198" height="338" rx="23" fill="none" stroke="#ffffff1a" stroke-width="1.5"/>
+
+  <g id="title-block" transform="translate(64 56)">
+    <g transform="translate(0 2)">
+      <rect width="38" height="38" rx="9" fill="#23211e" stroke="#ff684b66" stroke-width="1.4"/>
+      <path d="M9 14v13l10 3.5L29 27V14M12 11.5v13l7 3.8 7-3.8v-13M15 9v13.5l4 4.5 4-4.5V9l-4 4.5V27" fill="none" stroke="#ff684b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="52" y="28" fill="#bcb6ac" font-size="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" letter-spacing="2.2">DOUBAN READING ARCHIVE</text>
+
+    <text x="0" y="112" fill="#f7f3eb" font-size="56" font-weight="700" font-family="Georgia,'Songti SC','PingFang SC',serif" letter-spacing="2">纸间 · Paper Flow</text>
+    <text x="0" y="160" fill="#d5cfc4" font-size="22" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Segoe UI',sans-serif">把豆瓣已读纸质书收进桌面书流，直接翻开平装书页与阅读短评</text>
+
+    <g transform="translate(0 198)">
+      <rect x="0" y="0" width="122" height="34" rx="17" fill="#ffffff10" stroke="#ffffff20"/>
+      <text x="61" y="23" text-anchor="middle" fill="#f7f3eb" font-size="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">121 BOOKS</text>
+
+      <rect x="134" y="0" width="144" height="34" rx="17" fill="#ffffff10" stroke="#ffffff20"/>
+      <text x="206" y="23" text-anchor="middle" fill="#f7f3eb" font-size="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">3D PAPERBACK</text>
+
+      <rect x="290" y="0" width="184" height="34" rx="17" fill="#ff684b1e" stroke="#ff684b66"/>
+      <text x="382" y="23" text-anchor="middle" fill="#ff8f77" font-size="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">2.5D PAGE CURL</text>
+    </g>
+  </g>
+
+  <g id="project-proof" transform="translate(744 46)">
+    <!-- Soft shelf ground shadow -->
+    <ellipse cx="195" cy="242" rx="172" ry="18" fill="#080807" opacity="0.72"/>
+
+    <!-- Left receding paperback spines -->
+    <g opacity="0.58">
+      <rect x="36" y="54" width="14" height="162" rx="1" fill="#4f4840"/>
+      <rect x="58" y="42" width="17" height="178" rx="1" fill="#6d6255"/>
+      <rect x="84" y="30" width="21" height="194" rx="1" fill="#8c7a65"/>
+    </g>
+
+    <!-- Right receding paperback spines -->
+    <g opacity="0.58">
+      <rect x="284" y="30" width="21" height="194" rx="1" fill="#5e685f"/>
+      <rect x="314" y="42" width="17" height="178" rx="1" fill="#4a5159"/>
+      <rect x="340" y="54" width="14" height="162" rx="1" fill="#3b3c40"/>
+    </g>
+
+    <!-- Featured center spread + spine cutaway motif -->
+    <g transform="translate(114 14)">
+      <rect x="2" y="18" width="160" height="212" rx="2" fill="#0d0c0b" opacity="0.45"/>
+      <rect x="0" y="12" width="160" height="212" rx="2" fill="url(#pageCream)" stroke="#cec2ad" stroke-width="1.2"/>
+      <!-- Center spine crease -->
+      <line x1="80" y1="12" x2="80" y2="224" stroke="#b9ab96" stroke-width="1.5"/>
+      <!-- Left page miniature cover -->
+      <rect x="20" y="42" width="42" height="58" rx="1.5" fill="#b03826"/>
+      <rect x="24" y="47" width="34" height="4" rx="1" fill="#faf5e9" opacity="0.9"/>
+      <rect x="24" y="55" width="22" height="3" rx="1" fill="#faf5e9" opacity="0.6"/>
+      <line x1="20" y1="122" x2="60" y2="122" stroke="#312b26" stroke-width="2.2"/>
+      <line x1="26" y1="136" x2="54" y2="136" stroke="#867662" stroke-width="1.6"/>
+      <rect x="26" y="188" width="28" height="2" fill="#b03826"/>
+
+      <!-- Right page review typography -->
+      <rect x="92" y="31" width="18" height="3" fill="#b03826"/>
+      <text x="148" y="34" text-anchor="end" fill="#b03826" font-size="8" font-family="serif">★★★★☆</text>
+      <line x1="94" y1="45" x2="146" y2="45" stroke="#bcac99" stroke-width="1"/>
+      <text x="94" y="72" fill="#b03826" font-size="22" font-family="Georgia,serif">“</text>
+      <line x1="96" y1="84" x2="142" y2="84" stroke="#312b26" stroke-width="2"/>
+      <line x1="96" y1="96" x2="138" y2="96" stroke="#312b26" stroke-width="2"/>
+      <line x1="96" y1="108" x2="144" y2="108" stroke="#312b26" stroke-width="2"/>
+      <line x1="96" y1="120" x2="126" y2="120" stroke="#312b26" stroke-width="2"/>
+      <line x1="96" y1="190" x2="132" y2="190" stroke="#867662" stroke-width="1.6"/>
+
+      <!-- Curling translucent sheet overlay -->
+      <path d="M80 12 Q112 2 132 18 L122 226 Q102 214 80 224 Z" fill="#ffffff" opacity="0.22"/>
+      <path d="M80 12 Q112 2 132 18 L122 226 Q102 214 80 224 Z" fill="none" stroke="#c9bc9f" stroke-width="1"/>
+    </g>
+
+    <!-- Bottom scrubber indicator -->
+    <g transform="translate(88 260)" stroke-linecap="round">
+      <line x1="0" y1="4" x2="0" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="20" y1="4" x2="20" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="40" y1="2" x2="40" y2="12" stroke="#66635e" stroke-width="2"/>
+      <line x1="60" y1="4" x2="60" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="80" y1="4" x2="80" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="104" y1="0" x2="104" y2="14" stroke="#ff694b" stroke-width="2.6"/>
+      <line x1="128" y1="4" x2="128" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="148" y1="4" x2="148" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="168" y1="2" x2="168" y2="12" stroke="#66635e" stroke-width="2"/>
+      <line x1="188" y1="4" x2="188" y2="10" stroke="#66635e" stroke-width="2"/>
+      <line x1="208" y1="4" x2="208" y2="10" stroke="#66635e" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

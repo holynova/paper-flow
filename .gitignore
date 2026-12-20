@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+Compare.html
+Paper-Flow.html
+preview.jpg
+*.log
+.DS_Store

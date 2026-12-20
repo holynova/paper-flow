@@ -1,0 +1,16 @@
+{
+  "name": "paper-flow",
+  "version": "0.5.0",
+  "private": true,
+  "description": "3D interactive bookshelf and realistic page-curl reader for Douban read books",
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "NODE_PATH=/opt/homebrew/lib/node_modules node check.cjs run",
+    "deploy": "pnpm run build && pnpm dlx wrangler@latest deploy"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4"
+  }
+}

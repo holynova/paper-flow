@@ -80,20 +80,33 @@ function serveDist(){
   assert.equal(initState.repoHref,'https://github.com/holynova/paper-flow')
   assert.equal(initState.favHref,'favicon.svg')
   assert.equal(initState.umamiDomain,'paper-flow.xiaosang.cc')
-  assert(initState.verText&&initState.verText.startsWith('v'))
+  assert.equal(initState.verText,'v0.5.1')
+  assert.equal(await p.locator('#hint').count(),0)
+  assert.equal(await p.locator('#read-share').count(),0)
 
   for(const [width,height] of [[1280,800],[390,844],[844,390]]){
    await p.setViewportSize({width,height});await p.waitForTimeout(250)
    assert.equal(await p.locator('.book').evaluateAll(els=>els.filter(el=>getComputedStyle(el).visibility!=='hidden'&&!el.hidden).length),15)
    const overlap=await p.evaluate(()=>{
     const t=ticks.getBoundingClientRect(),c=$('#count').getBoundingClientRect()
-    return t.right>c.left-4&&width_check()
-    function width_check(){return innerWidth<650}
+    return t.right>c.left-4&&innerWidth<650
    })
    assert(!overlap,'ticks overlapped count on '+width+'x'+height)
+   if(width===390){
+    const mobilePure=await p.evaluate(()=>({
+     actionsHidden:getComputedStyle($('#actions')).display==='none',
+     fullHidden:getComputedStyle($('#full')).display==='none',
+     footMetaHidden:getComputedStyle($('.foot-meta')).display==='none'
+    }))
+    assert(mobilePure.actionsHidden&&mobilePure.fullHidden&&mobilePure.footMetaHidden,'mobile should hide extra controls')
+   }
    if(outDir)await p.screenshot({path:path.join(outDir,'shelf-'+width+'.png')})
    if(process.argv[2]&&width!==844){
-    await p.click('#open');await p.waitForTimeout(950)
+    if(width===390){
+     const box=await p.evaluate(()=>{const r=cards[index].querySelector('.spine').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})
+     await p.mouse.click(box.x,box.y)
+    }else await p.click('#open')
+    await p.waitForTimeout(950)
     if(outDir)await p.screenshot({path:path.join(outDir,'reader-'+width+'.png')})
     await p.click('#close');await p.waitForFunction(()=>animPhase==='idle'&&reader.hidden,null,{timeout:1500})
    }
@@ -114,6 +127,7 @@ function serveDist(){
   assert.deepEqual(ratioErrors,[])
 
   // Open empty comment book and inspect no crash
+  await p.setViewportSize({width:1280,height:800});await p.waitForTimeout(200)
   await p.evaluate(idx=>{pos=target=idx;render()},emptyIdx)
   await p.click('#open');await p.waitForFunction(()=>animPhase==='reading'&&progress===1,null,{timeout:2000})
   await p.click('#close');await p.waitForFunction(()=>animPhase==='idle'&&reader.hidden,null,{timeout:1500})

@@ -1,6 +1,6 @@
 {
   "name": "paper-flow",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "3D interactive bookshelf and realistic page-curl reader for Douban read books",
   "scripts": {

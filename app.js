@@ -4,7 +4,7 @@ const N=books.length,PAD=Math.max(2,String(N).length),TICKS=Math.min(N,37),mod=n
 const BASE_URL='https://paper-flow.xiaosang.cc/'
 function track(name,data){try{window.umami?.track?.(name,data)}catch{}}
 let pos=0,target=0,index=-1,w,h,frame,drag,progress=0,goal=0,turnFrame,leafDrag
-let animPhase='idle',openP=0,opening=0,halfPx=0,warmTimer=0,activeTick=null,lastHint='',gridBuilt=false,shareBlobUrl=''
+let animPhase='idle',openP=0,opening=0,halfPx=0,warmTimer=0,activeTick=null,gridBuilt=false,shareBlobUrl=''
 let r=1,pw=0,ph=0,spreadW=0,spreadH=0,pageW=0,portrait=false,pageShadow=null,dirtyRect=null
 const recs=[]
 for(let k=0;k<TICKS;k++)ticks.append(document.createElement('span'))
@@ -83,7 +83,7 @@ function sampleInk(c){
 }
 function resize(){
  if(animPhase==='lifting'||animPhase==='returning')resetOpen()
- h=Math.min(stage.clientHeight*(wide()?.77:.93),innerWidth*.61,720)
+ h=Math.min(stage.clientHeight*(wide()?.77:.93),innerWidth*(innerWidth<innerHeight?.76:.61),720)
  w=h*.71
  pitch=Math.max(40,innerWidth*61/640)
  focal=Math.max(h*1.8,innerWidth*.65)
@@ -198,7 +198,7 @@ function buildGrid(){
   frag.append(btn)
  })
  gridCards.append(frag)
- $('#grid-stat').textContent=N+' 本已读'
+ $('#grid-stat').textContent=String(N)
 }
 $('#q').addEventListener('input',e=>{
  const term=e.target.value.trim().toLowerCase()
@@ -208,7 +208,7 @@ $('#q').addEventListener('input',e=>{
   btn.hidden=!ok
   if(ok)shown++
  }
- $('#grid-stat').textContent=term?`匹配 ${shown} / ${N} 本`:`${N} 本已读`
+ $('#grid-stat').textContent=term?`${shown} / ${N}`:String(N)
 })
 let searchTracked=false
 $('#q').addEventListener('change',e=>{
@@ -427,8 +427,6 @@ function drawBase(coverRightOnly=false){
 }
 function draw(){
  const t=progress,cover=mode==='cover',next=cover?index:mod(index+1)
- const showHint=t===1?'1':'0'
- if(lastHint!==showHint)$('#hint').style.opacity=lastHint=showHint
  if(cover)positionBg()
  ctx.setTransform(1,0,0,1,0,0)
  if(dirtyRect){ctx.clearRect(dirtyRect[0],dirtyRect[1],dirtyRect[2],dirtyRect[3]);dirtyRect=null}
@@ -604,7 +602,6 @@ async function openBook(source='button'){
  })
 }
 $('#open').onclick=()=>openBook('button')
-$('#hint').textContent='左右滑动翻阅 · 点击 × 合上'
 function closeBook(){
  if(animPhase==='idle'||animPhase==='returning')return
  if(animPhase==='lifting'){
@@ -783,7 +780,6 @@ async function openShareCard(){
  }
 }
 $('#share').onclick=openShareCard
-$('#read-share').onclick=e=>{e.stopPropagation();openShareCard()}
 $('#share-close').onclick=()=>shareDlg.close()
 shareDlg.onclick=e=>{if(e.target===shareDlg)shareDlg.close()}
 $('#share-download').onclick=()=>{
